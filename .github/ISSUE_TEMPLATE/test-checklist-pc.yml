@@ -1,0 +1,65 @@
+name: "\u2705 APH-SchedulerBenchmark Test Checklist (PC)"
+description: Run through APH-SchedulerBenchmark's PC test checklist and report results
+title: '[TEST][PC] '
+labels:
+- testing
+assignees:
+- MPHONlC
+body:
+- type: markdown
+  attributes:
+    value: Thanks for testing **APH-SchedulerBenchmark** on PC! Check off everything you actually tested and confirmed working. Anything broken or partly working, describe it in the notes field at the end instead of checking it off.
+- type: input
+  id: version
+  attributes:
+    label: Add-on version
+    placeholder: e.g. 2026.09.29.21.48
+  validations:
+    required: true
+- type: dropdown
+  id: platform
+  attributes:
+    label: Platform
+    options:
+    - PC (NA)
+    - PC (EU)
+    - PC (PTS)
+  validations:
+    required: true
+- type: checkboxes
+  id: pc_tests
+  attributes:
+    label: PC tests confirmed working
+    options:
+    - label: 'Clean list: Turn off every add-on except LibAPH, LibAsync and APH Scheduler Benchmark, log in and type /schedbench.'
+    - label: 'Other add-ons named: Turn on one more add-on, /reloadui and type /schedbench. Turn it off again afterwards.'
+    - label: 'Runs per library: Click 1, 3 and 5 on the Tests page, then /reloadui and open the window.'
+    - label: 'UI load: Pick 1 and press Run next to UI load.'
+    - label: 'Add-on load: Press Run next to Add-on load.'
+    - label: 'Runtime: Press Run next to Runtime and stand still for about two minutes.'
+    - label: 'Run all three: Press Run all three tests and wait.'
+    - label: 'Slash commands: Type /schedbench help, then /schedbench runtime.'
+    - label: 'Stop: Start a load test and type /schedbench stop after the first reload.'
+    - label: 'Resume: Start Run all three tests and log out during a run. Log in again and type /schedbench resume.'
+    - label: 'Summary scroll: On the Summary, scroll with the mouse wheel down to the Runtime table and back up.'
+    - label: 'Right-click menu: Right-click on each page, try each entry, then choose Delete all runs and cancel.'
+    - label: 'Timeline: Open Timeline, step through runs with the arrows beside the run name, and hover the graph.'
+    - label: 'Timeline views: Click each tab along the top: Race, Cost, Mirror and Compare. Pick one from the right-click menu too. Then /reloadui.'
+    - label: 'Timeline tab switching: Open a run''s Timeline and switch tabs many times in a row: Mirror, Compare, Cost, Race, Compare, Mirror, from the tabs and from the right-click menu.'
+    - label: 'Timeline zoom and drag: Turn the mouse wheel over the timeline, drag it left and right, then right-click and choose Show the whole run.'
+    - label: 'Move and resize: Drag the window to a new spot, drag its bottom right corner, then /reloadui and open it again.'
+    - label: 'Status under the compass: Start /schedbench all and watch under the compass during a runtime run, between runs and just before a reload. Then /schedbench stop.'
+    - label: 'Window spot per mode: Move and resize the window in keyboard mode. Switch to gamepad mode, move it somewhere else and change its size, then switch back and forth and /reloadui.'
+    - label: 'Without LibAsync: Turn LibAsync off, /reloadui and open the window. Turn it on again afterwards.'
+    - label: 'Clear results: Press Clear results, then press it again.'
+    - label: 'Gamepad mode: Switch to gamepad mode, open the window and look at every page.'
+    - label: 'Controller: Bind Control APH Scheduler Benchmark with a controller under Controls. In gamepad mode open the window and press it. Try A, the D-pad, LB and RB, the triggers on the Timeline, Y, both sticks, then B.'
+    - label: 'Keybinding: Bind Show or hide APH Scheduler Benchmark under Controls and press it twice.'
+    - label: 'Bug report: Type /schedbenchbug.'
+    - label: 'Missing LibAPH: Disable LibAPH and reload.'
+- type: textarea
+  id: notes
+  attributes:
+    label: Anything broken, partly working, or not tested
+    description: 'One line per issue: which test, what happened instead of Expected.'
+    placeholder: 'e.g. Runtime: the Summary showed no wait times'
