@@ -37,6 +37,29 @@ def convert(text, target):
     return "".join(out)
 
 
+def esoui_page():
+    workflow = os.path.join(".github", "workflows", "esoui-release.yml")
+    if not os.path.exists(workflow):
+        return ""
+    addon_id = ""
+    seen = False
+    for line in open(workflow, encoding="utf-8"):
+        if re.match(r"^\s*id: dry_run_step\s*$", line):
+            seen = True
+        m = re.match(r"^\s*addon_id:\s*['\"]?(\d+)['\"]?\s*$", line)
+        if seen and m:
+            addon_id = m.group(1)
+            break
+    if not addon_id:
+        return ""
+    for name in ("README.md", "README_BBCODE.txt", "README_COMMONMARK.txt"):
+        if os.path.exists(name):
+            m = re.search(r"https://www\.esoui\.com/downloads/info%s-[^\s\"'<>()\[\]#]+\.html" % addon_id, open(name, encoding="utf-8", errors="replace").read())
+            if m:
+                return m.group(0)
+    return "https://www.esoui.com/downloads/info%s.html" % addon_id
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out-dir", default="esoui-upload-text")
@@ -50,13 +73,26 @@ def main():
         with open(path, encoding="utf-8-sig") as f:
             text = f.read()
         safe = convert(text, args.target)
+        limit = LIMITS[args.target]
+        if limit and len(safe) > limit:
+            page = esoui_page()
+            more = "\n\nFull changelog: %s#changelog\n" % page if page else "\n\nThe full changelog is on the add-on's ESOUI page.\n"
+            kept = []
+            size = len(more)
+            for line in safe.split("\n"):
+                if size + len(line) + 1 > limit:
+                    break
+                kept.append(line)
+                size += len(line) + 1
+            original = len(safe)
+            safe = "\n".join(kept).rstrip() + more
+            print("::warning file=%s::%s was %d characters after conversion; %s takes at most %d, so it was cut to %d with a link to the full changelog" % (path, path, original, args.target, limit, len(safe)))
         target = os.path.join(args.out_dir, os.path.basename(path))
         with open(target, "w", encoding=encoding, newline="") as f:
             f.write(safe)
         print("%s -> %s (%s, %d characters)" % (path, target, encoding, len(safe)))
-        limit = LIMITS[args.target]
         if limit and len(safe) > limit:
-            print("::error file=%s::%s is %d characters after conversion; %s takes at most %d" % (path, path, len(safe), args.target, limit))
+            print("::error file=%s::%s is still %d characters after cutting; %s takes at most %d" % (path, path, len(safe), args.target, limit))
             failed = True
     return 1 if failed else 0
 
