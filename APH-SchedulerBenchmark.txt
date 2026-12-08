@@ -5,7 +5,7 @@
 ## APIVersion: 101051 101052
 ## Description: Runs the same work through LibAsync and the LibAPH scheduler, alone and together, during a loading screen, at login and while you play, and shows fps, a summary and a timeline. Type /schedbench.
 ## SavedVariables: APHSchedulerBenchmarkResults
-## DependsOn: LibAPH>=26120822
+## DependsOn: LibAPH>=26120823
 ## OptionalDependsOn: LibAsync
 
 CORE/Core.lua
