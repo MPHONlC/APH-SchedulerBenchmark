@@ -59,6 +59,7 @@ end
 EVENT_MANAGER:RegisterForEvent(SB.NAME, EVENT_ADD_ON_LOADED, function(_, addon_name)
 	if addon_name ~= SB.NAME then return end
 	EVENT_MANAGER:UnregisterForEvent(SB.NAME, EVENT_ADD_ON_LOADED)
+	SB.NoteAsync()
 	SB.saved = ZO_SavedVars:NewAccountWide("APHSchedulerBenchmarkResults", 1, GetWorldName() or "Default", {})
 	SB.layout = LibAPH.CreateUiModeLayout(function() return SB.saved end, nil, { "window", "size" })
 	LibAPH.RegisterAddonDependencies(SB.NAME, { "LibAPH" }, { "LibAsync" })

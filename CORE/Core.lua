@@ -65,8 +65,14 @@ function SB.Refresh() end
 
 function SB.HideForRun() end
 
+local has_async = false
+
+function SB.NoteAsync()
+	has_async = type(LibAsync) == "table" and type(LibAsync.Create) == "function"
+end
+
 function SB.HasAsync()
-	return type(LibAsync) == "table" and type(LibAsync.Create) == "function"
+	return has_async
 end
 
 function SB.Libs()
