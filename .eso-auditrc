@@ -1,0 +1,8 @@
+libraries = {
+	"LibAPH",
+}
+
+globals = {
+	"APHSchedulerBenchmark",
+	"APHSchedulerBenchmarkResults",
+}
